@@ -1,0 +1,9 @@
+{
+  // Demo estática de Barfood: se sirve con Cloudflare Workers (assets estáticos).
+  // No usa D1 ni ningún otro servicio porque no necesita persistencia.
+  "name": "barfood-demo",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}

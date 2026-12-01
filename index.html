@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barfood | Alimento natural para mascotas (demo)</title>
+  <meta name="description" content="Demostración no oficial de una web para Barfood, alimentación BARF en Pergamino.">
+  <!-- Demo no oficial: evitar que los buscadores la indexen -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0f1a1c">
+  <link rel="icon" href="assets/mascota.png" type="image/png">
+
+  <!-- Tipografías: Bricolage Grotesque (títulos, versión angosta como el logo) + Figtree (texto).
+       Necesitan internet; sin conexión se usan las fuentes del sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;500;600;700&display=swap">
+
+  <script>
+    // Marca que hay JS (para las animaciones de entrada) y define el respaldo de fotos.
+    document.documentElement.classList.add('js');
+    // Cadena de respaldo de fotos: archivo local -> internet (data-cdn) -> mosaico con el nombre / foto alternativa.
+    function photoFallback(img) {
+      var cdn = img.getAttribute('data-cdn');
+      if (cdn && !img.getAttribute('data-tried')) { img.setAttribute('data-tried', '1'); img.src = cdn; return; }
+      img.onerror = null;
+      var f = img.getAttribute('data-fallback');
+      if (f === 'tile') {
+        var box = img.closest('.product-media');
+        if (box) box.classList.add('placeholder');
+        img.remove();
+      } else if (f === 'remove') {
+        var li = img.closest('li'); if (li) li.remove();
+      } else if (f) { img.src = f; }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="intro" aria-hidden="true"><img src="assets/mascota.png" alt="" width="96" height="93"><p class="intro-word"><span class="brand-bar">BARF</span>OOD</p></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ===== Encabezado ===== -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Barfood, ir al inicio">
+        <img src="assets/mascota.png" alt="" width="44" height="43">
+        <span class="brand-name"><span class="brand-bar">BARF</span>OOD</span>
+      </a>
+      <nav class="top-nav" aria-label="Principal">
+        <a href="#productos">Productos</a>
+        <a href="#que-es-barf">Qué es BARF</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#envios">Envíos</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="btn btn-small btn-primary" href="#contacto" data-wa="Hola Barfood, quiero hacer una consulta.">Pedir por WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== 1. Inicio ===== -->
+    <section class="hero" id="inicio" data-tab="inicio" aria-labelledby="hero-titulo">
+      <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+      <div class="paws" aria-hidden="true"></div>
+      <div class="hero-media" id="hero-media">
+        <img class="hero-photo" src="assets/hero-perro.jpg" alt="Perro golden retriever con la mirada atenta" width="780" height="490" fetchpriority="high">
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <h1 id="hero-titulo" class="hero-title" data-split>Alimento real para mascotas</h1>
+        <p class="hero-lead">Alimentación BARF para perros y gatos en Pergamino. Mirá los productos, calculá una ración orientativa y pedí por WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#productos">Ver productos</a>
+          <a class="btn btn-glass" href="#contacto" data-wa="Hola Barfood, quiero consultar por sus productos.">Consultar por WhatsApp</a>
+        </div>
+      </div>
+      <a class="hero-card" href="#calculadora">
+        <img src="assets/mascota.png" alt="" width="44" height="43">
+        <span><strong>Calculadora de ración</strong><small>Probala en 30 segundos</small></span>
+        <i class="pulse" aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- Cinta con características (se mueve despacio) -->
+    <div class="marquee" aria-label="Características mencionadas en su perfil de Instagram">
+      <ul class="marquee-track"><li>Alimento real</li><li>Sin conservantes</li><li>Control biológico</li><li>Envíos a domicilio</li><li>Pedidos por WhatsApp</li><li>Perros y gatos</li><li aria-hidden="true">Alimento real</li><li aria-hidden="true">Sin conservantes</li><li aria-hidden="true">Control biológico</li><li aria-hidden="true">Envíos a domicilio</li><li aria-hidden="true">Pedidos por WhatsApp</li><li aria-hidden="true">Perros y gatos</li></ul>
+      <ul class="marquee-track reverse outline" aria-hidden="true"><li>Perros y gatos</li><li>Pedidos por WhatsApp</li><li>Envíos a domicilio</li><li>Control biológico</li><li>Sin conservantes</li><li>Alimento real</li><li>Perros y gatos</li><li>Pedidos por WhatsApp</li><li>Envíos a domicilio</li><li>Control biológico</li><li>Sin conservantes</li><li>Alimento real</li></ul>
+    </div>
+
+    <!-- ===== 2. Productos ===== -->
+    <section class="section" id="productos" data-tab="productos" aria-labelledby="productos-titulo">
+      <div class="wrap">
+        <h2 id="productos-titulo" class="section-title" data-reveal>Productos</h2>
+        <p class="section-lead" data-reveal style="--d:.08s">Catálogo de ejemplo para mostrar cómo se vería. Los nombres, descripciones y fotos son de muestra y se reemplazan por los reales.</p>
+
+        <div class="filters" role="group" aria-label="Filtrar productos por categoría" data-reveal style="--d:.14s">
+          <button type="button" class="chip" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-filter="perro" aria-pressed="false">Perros</button>
+          <button type="button" class="chip" data-filter="gato" aria-pressed="false">Gatos</button>
+          <button type="button" class="chip" data-filter="complementos" aria-pressed="false">Complementos</button>
+        </div>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+
+        <ul class="product-grid" id="product-grid"></ul>
+      </div>
+    </section>
+
+    <!-- Galería de fotos de ejemplo -->
+    <section class="section gallery-section" id="galeria" data-tab="productos" aria-labelledby="galeria-titulo">
+      <div class="wrap">
+        <h2 id="galeria-titulo" class="section-title" data-reveal>Perros y gatos</h2>
+        <p class="section-lead" data-reveal style="--d:.08s">Fotos de ejemplo. Acá van las fotos reales de los clientes y sus mascotas.</p>
+      </div>
+      <ul class="gallery" id="gallery" tabindex="0" aria-label="Galería de fotos de ejemplo, deslizá hacia los costados"></ul>
+    </section>
+
+    <!-- ===== 3. Qué es BARF ===== -->
+    <section class="section section-alt" id="que-es-barf" data-tab="barf" aria-labelledby="barf-titulo">
+      <div class="wrap split">
+        <figure class="split-media" data-reveal>
+          <img data-parallax=".06" src="assets/fotos/perro-adulto.jpg" data-cdn="https://images.unsplash.com/photo-1632236568054-12f36ecee2f6?auto=format&fit=crop&w=1200&q=75" data-fallback="assets/barf-perro.jpg" onerror="photoFallback(this)" alt="Perro comiendo de su plato" width="1600" height="1067" loading="lazy">
+        </figure>
+        <div class="split-text">
+          <h2 id="barf-titulo" class="section-title" data-reveal>Qué es BARF</h2>
+          <p data-reveal style="--d:.08s">BARF es una forma de alimentar a perros y gatos con alimentos crudos: carne, huesos carnosos, vísceras y verduras, en lugar de alimento balanceado industrial.</p>
+          <p data-reveal style="--d:.14s">Es una opción que cada familia puede conocer, comparar y conversar con su veterinario. Esta sección es una introducción general y editable.</p>
+
+          <div class="donut-box card" data-reveal style="--d:.2s">
+            <div class="donut" id="donut" role="img" aria-label="Gráfico de ejemplo con las proporciones de un plato BARF"></div>
+            <div class="donut-side">
+              <p class="donut-title">Un plato BARF, a modo de ejemplo</p>
+              <ul class="donut-legend" id="donut-legend"></ul>
+            </div>
+          </div>
+
+          <p class="note" data-reveal style="--d:.26s">Información general y proporciones de ejemplo. No es una indicación veterinaria ni un tratamiento. Cada mascota es distinta: antes de cambiar su alimentación, consultá con un profesional.</p>
+          <a class="btn btn-glass" href="#calculadora" data-reveal style="--d:.32s">Probar la calculadora</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. Calculadora ===== -->
+    <section class="section" id="calculadora" data-tab="calc" aria-labelledby="calc-titulo">
+      <div class="wrap calc-layout">
+        <div class="calc-intro" data-reveal>
+          <h2 id="calc-titulo" class="section-title">Calculá una ración orientativa</h2>
+          <p class="section-lead">Elegí la especie, el peso, la edad y la actividad. Te mostramos una cantidad diaria de ejemplo.</p>
+          <p class="note">Estimación demostrativa, no veterinaria. La fórmula es configurable y debe validarla Barfood con un profesional antes de publicarse.</p>
+        </div>
+
+        <div class="card calc-card" data-reveal style="--d:.1s">
+          <form id="calc-form" novalidate>
+            <fieldset class="field">
+              <legend>1. Mascota</legend>
+              <div class="segmented" role="radiogroup">
+                <label><input type="radio" name="species" value="dog" checked><span>Perro</span></label>
+                <label><input type="radio" name="species" value="cat"><span>Gato</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="weight">2. Peso en kg</label>
+              <input class="input" id="weight" name="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej: 12,5" aria-describedby="weight-error" required>
+              <p class="field-error" id="weight-error" role="alert" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="age">3. Edad</label>
+              <select class="input" id="age" name="age">
+                <option value="puppy1">Cachorro (2 a 4 meses)</option>
+                <option value="puppy2">Cachorro (4 a 6 meses)</option>
+                <option value="puppy3">Cachorro (6 a 12 meses)</option>
+                <option value="adult" selected>Adulto (1 a 8 años)</option>
+                <option value="senior">Senior (más de 8 años)</option>
+              </select>
+            </div>
+
+            <fieldset class="field">
+              <legend>4. Nivel de actividad</legend>
+              <div class="segmented segmented-3" role="radiogroup">
+                <label><input type="radio" name="activity" value="low"><span>Bajo</span></label>
+                <label><input type="radio" name="activity" value="normal" checked><span>Normal</span></label>
+                <label><input type="radio" name="activity" value="high"><span>Alto</span></label>
+              </div>
+              <p class="field-hint" id="calc-hint"></p>
+            </fieldset>
+
+            <button class="btn btn-primary btn-block" type="submit">Calcular ración</button>
+          </form>
+
+          <div class="result" id="result" tabindex="-1" aria-live="polite" hidden>
+            <p class="result-label">Ración diaria de ejemplo</p>
+            <p class="result-total"><span id="result-total">0</span> <small>g por día</small></p>
+            <p class="result-meals" id="result-meals"></p>
+            <div class="stack-bar" id="stack-bar" aria-hidden="true"></div>
+            <ul class="breakdown" id="breakdown"></ul>
+            <p class="disclaimer">Estimación demostrativa no veterinaria. No reemplaza la indicación de un profesional. Las necesidades cambian según la salud y la condición de cada animal.</p>
+            <a class="btn btn-glass btn-block" id="result-wa" href="#contacto">Consultar por WhatsApp con estos datos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Envíos ===== -->
+    <section class="section section-alt" id="envios" data-tab="pedir" aria-labelledby="envios-titulo">
+      <div class="wrap">
+        <h2 id="envios-titulo" class="section-title" data-reveal>Envíos</h2>
+        <p class="section-lead" data-reveal style="--d:.08s">Circuito de ejemplo. Las zonas, días, costos y medios de pago los define Barfood: por ahora, se consultan por WhatsApp.</p>
+        <ol class="steps">
+          <li class="card" data-reveal style="--d:.1s">
+            <h3>Elegís</h3>
+            <p>Mirás los productos y, si querés, probás la calculadora.</p>
+          </li>
+          <li class="card" data-reveal style="--d:.22s">
+            <h3>Escribís</h3>
+            <p>Mandás tu consulta por WhatsApp con un mensaje ya preparado.</p>
+          </li>
+          <li class="card" data-reveal style="--d:.34s">
+            <h3>Coordinan</h3>
+            <p>Acuerdan entrega y pago directamente con el comercio.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== 6. Preguntas frecuentes ===== -->
+    <section class="section" id="preguntas" data-tab="pedir" aria-labelledby="faq-titulo">
+      <div class="wrap wrap-narrow">
+        <h2 id="faq-titulo" class="section-title" data-reveal>Preguntas frecuentes</h2>
+        <p class="section-lead" data-reveal style="--d:.08s">Preguntas de ejemplo. Las respuestas reales las completa Barfood.</p>
+        <div class="faq" data-reveal style="--d:.14s">
+          <details>
+            <summary>¿Qué significa BARF?</summary>
+            <p>Es una forma de alimentación basada en alimentos crudos para perros y gatos. En la sección “Qué es BARF” hay una introducción general.</p>
+          </details>
+          <details>
+            <summary>¿Cómo hago un pedido?</summary>
+            <p>Desde cualquier botón de WhatsApp se abre una conversación con un mensaje preparado. Ahí se coordina el pedido con el comercio.</p>
+          </details>
+          <details>
+            <summary>¿Hacen envíos a mi zona?</summary>
+            <p>Este dato lo define Barfood. En esta demo no se informan zonas ni costos: consultalo por WhatsApp.</p>
+          </details>
+          <details>
+            <summary>¿La calculadora reemplaza al veterinario?</summary>
+            <p>No. Es una estimación orientativa de demostración. Para decidir la alimentación de tu mascota, consultá con un veterinario.</p>
+          </details>
+          <details>
+            <summary>¿Puedo consultar antes de cambiar la alimentación?</summary>
+            <p>Sí. Podés escribir por WhatsApp para conocer los productos. Para cambios en la dieta, lo recomendable es hablar antes con tu veterinario.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. Contacto ===== -->
+    <section class="section contact" id="contacto" data-tab="pedir" aria-labelledby="contacto-titulo">
+      <div class="paws" aria-hidden="true"></div>
+      <img class="contact-bg" data-parallax=".1" src="assets/fotos/golden-hora.jpg" data-cdn="https://images.unsplash.com/photo-1658633261498-6c3483c101cf?auto=format&fit=crop&w=1600&q=70" data-fallback="assets/hero-perro.jpg" onerror="photoFallback(this)" alt="" width="2000" height="1333" loading="lazy">
+      <div class="contact-shade" aria-hidden="true"></div>
+      <div class="wrap contact-layout">
+        <div data-reveal>
+          <h2 id="contacto-titulo" class="section-title">Pedí por WhatsApp</h2>
+          <p class="section-lead">Tocá el botón y se abre un mensaje listo para enviar. También podés completar el formulario y lo armamos por vos.</p>
+          <a class="btn btn-primary btn-wa" href="#contacto" data-wa="Hola Barfood, quiero hacer un pedido.">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <p class="note" id="wa-note"></p>
+        </div>
+
+        <form class="card contact-form" id="contact-form" novalidate data-reveal style="--d:.12s">
+          <h3>Consulta rápida</h3>
+          <div class="field">
+            <label for="c-name">Tu nombre</label>
+            <input class="input" id="c-name" name="name" type="text" autocomplete="given-name" aria-describedby="c-name-error" required>
+            <p class="field-error" id="c-name-error" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c-pet">Tu mascota</label>
+            <select class="input" id="c-pet" name="pet">
+              <option value="perro">Perro</option>
+              <option value="gato">Gato</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-msg">Consulta</label>
+            <textarea class="input" id="c-msg" name="msg" rows="4" aria-describedby="c-msg-error" required></textarea>
+            <p class="field-error" id="c-msg-error" role="alert" hidden></p>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Abrir en WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 8. Footer ===== -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/mascota.png" alt="" width="84" height="82" loading="lazy">
+        <div>
+          <p class="footer-wordmark"><span class="brand-bar">BARF</span>OOD</p>
+          <p class="footer-tag">Alimento natural para mascotas</p>
+        </div>
+      </div>
+      <nav aria-label="Pie de página" class="footer-nav">
+        <a href="#productos">Productos</a>
+        <a href="#que-es-barf">Qué es BARF</a>
+        <a href="#calculadora">Calculadora</a>
+        <a href="#envios">Envíos</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+        <a href="https://www.instagram.com/barfood.pergamino/" target="_blank" rel="noopener noreferrer">Instagram (se abre en otra pestaña)</a>
+      </nav>
+    </div>
+    <p class="wrap demo-notice">Demostración no oficial, creada como propuesta. No fue aprobada por Barfood y los datos comerciales son de muestra. Fotos de ejemplo de Unsplash.</p>
+  </footer>
+
+  <!-- ===== Barra de pestañas móvil (estilo iOS) ===== -->
+  <nav class="tabbar" aria-label="Secciones">
+    <span class="tab-pill" aria-hidden="true"></span>
+    <a href="#inicio" data-tab-link="inicio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#productos" data-tab-link="productos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Productos</span>
+    </a>
+    <a href="#que-es-barf" data-tab-link="barf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+      <span>BARF</span>
+    </a>
+    <a href="#calculadora" data-tab-link="calc">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>
+      <span>Calcular</span>
+    </a>
+    <a href="#contacto" data-tab-link="pedir">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+      <span>Pedir</span>
+    </a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
